@@ -48,7 +48,7 @@ const loading=document.getElementById('worldLoading'),status=document.getElement
 let renderer,scene,camera,player,raf=0,keys={},joyVec={x:0,y:0},yaw=0,pitch=.22,drag=null,clock,portal;
 const setStatus=t=>status.textContent=t;
 try{
- const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+ const THREE=await Promise.race([Promise.any([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'),import('https://unpkg.com/three@0.160.0/build/three.module.js')]),new Promise((_,reject)=>setTimeout(()=>reject(new Error('3D engine CDN timed out')),15000))]);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x191426);scene.fog=new THREE.Fog(0x191426,18,55);
  camera=new THREE.PerspectiveCamera(58,1,.1,100);renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
  scene.add(new THREE.HemisphereLight(0xc9c4ff,0x30213c,2.0));const moon=new THREE.DirectionalLight(0xffd9c1,2.1);moon.position.set(-8,13,7);moon.castShadow=true;scene.add(moon);
